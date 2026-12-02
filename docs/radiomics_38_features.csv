@@ -1,0 +1,77 @@
+﻿feature_id,feature_name,display_name,display_name_two_lines,feature_group,image_transform,feature_class,original_metric,description,input_units
+F01,wavelet_HLH_firstorder_Skewness_h3_abs_diff,H3 | Wavelet-HLH | FO: Skewness,"H3 | Wavelet-HLH
+FO: Skewness",Habitat H3,Wavelet-HLH,FO,Skewness,wavelet_HLH_firstorder_Skewness_h3,already standardized bilateral absolute-difference feature
+F02,wavelet_HHL_firstorder_Kurtosis_h3_abs_diff,H3 | Wavelet-HHL | FO: Kurtosis,"H3 | Wavelet-HHL
+FO: Kurtosis",Habitat H3,Wavelet-HHL,FO,Kurtosis,wavelet_HHL_firstorder_Kurtosis_h3,already standardized bilateral absolute-difference feature
+F03,wavelet_LLH_glszm_GrayLevelNonUniformity_h3_abs_diff,H3 | Wavelet-LLH | GLSZM: Gray-level nonuniformity,"H3 | Wavelet-LLH
+GLSZM: Gray-level nonuniformity",Habitat H3,Wavelet-LLH,GLSZM,GrayLevelNonUniformity,wavelet_LLH_glszm_GrayLevelNonUniformity_h3,already standardized bilateral absolute-difference feature
+F04,log_sigma_3_0_mm_3D_firstorder_RootMeanSquared_abs_diff,T | LoG(σ=3 mm) | FO: RMS,"T | LoG(σ=3 mm)
+FO: RMS",Traditional,LoG(σ=3 mm),FO,RootMeanSquared,log_sigma_3_0_mm_3D_firstorder_RootMeanSquared,already standardized bilateral absolute-difference feature
+F05,square_glcm_Idn_h3_abs_diff,H3 | Square | GLCM: IDN,"H3 | Square
+GLCM: IDN",Habitat H3,Square,GLCM,Idn,square_glcm_Idn_h3,already standardized bilateral absolute-difference feature
+F06,log_sigma_2_0_mm_3D_firstorder_Skewness_abs_diff,T | LoG(σ=2 mm) | FO: Skewness,"T | LoG(σ=2 mm)
+FO: Skewness",Traditional,LoG(σ=2 mm),FO,Skewness,log_sigma_2_0_mm_3D_firstorder_Skewness,already standardized bilateral absolute-difference feature
+F07,gradient_glcm_ClusterShade_h2_abs_diff,H2 | Gradient | GLCM: Cluster shade,"H2 | Gradient
+GLCM: Cluster shade",Habitat H2,Gradient,GLCM,ClusterShade,gradient_glcm_ClusterShade_h2,already standardized bilateral absolute-difference feature
+F08,wavelet_HLL_ngtdm_Coarseness_abs_diff,T | Wavelet-HLL | NGTDM: Coarseness,"T | Wavelet-HLL
+NGTDM: Coarseness",Traditional,Wavelet-HLL,NGTDM,Coarseness,wavelet_HLL_ngtdm_Coarseness,already standardized bilateral absolute-difference feature
+F09,wavelet_HLH_firstorder_10Percentile_h1_abs_diff,H1 | Wavelet-HLH | FO: P10,"H1 | Wavelet-HLH
+FO: P10",Habitat H1,Wavelet-HLH,FO,10Percentile,wavelet_HLH_firstorder_10Percentile_h1,already standardized bilateral absolute-difference feature
+F10,wavelet_HLH_firstorder_90Percentile_h1_abs_diff,H1 | Wavelet-HLH | FO: P90,"H1 | Wavelet-HLH
+FO: P90",Habitat H1,Wavelet-HLH,FO,90Percentile,wavelet_HLH_firstorder_90Percentile_h1,already standardized bilateral absolute-difference feature
+F11,wavelet_LLL_firstorder_Kurtosis_abs_diff,T | Wavelet-LLL | FO: Kurtosis,"T | Wavelet-LLL
+FO: Kurtosis",Traditional,Wavelet-LLL,FO,Kurtosis,wavelet_LLL_firstorder_Kurtosis,already standardized bilateral absolute-difference feature
+F12,exponential_glcm_Imc1_abs_diff,T | Exponential | GLCM: IMC1,"T | Exponential
+GLCM: IMC1",Traditional,Exponential,GLCM,Imc1,exponential_glcm_Imc1,already standardized bilateral absolute-difference feature
+F13,original_shape_MinorAxisLength_h1_abs_diff,H1 | Shape: Minor axis length,"H1
+Shape: Minor axis length",Habitat H1,Original,Shape,MinorAxisLength,original_shape_MinorAxisLength_h1,already standardized bilateral absolute-difference feature
+F14,log_sigma_2_0_mm_3D_firstorder_90Percentile_h2_abs_diff,H2 | LoG(σ=2 mm) | FO: P90,"H2 | LoG(σ=2 mm)
+FO: P90",Habitat H2,LoG(σ=2 mm),FO,90Percentile,log_sigma_2_0_mm_3D_firstorder_90Percentile_h2,already standardized bilateral absolute-difference feature
+F15,square_glcm_DifferenceVariance_h1_abs_diff,H1 | Square | GLCM: Difference variance,"H1 | Square
+GLCM: Difference variance",Habitat H1,Square,GLCM,DifferenceVariance,square_glcm_DifferenceVariance_h1,already standardized bilateral absolute-difference feature
+F16,wavelet_LHL_glcm_InverseVariance_h1_abs_diff,H1 | Wavelet-LHL | GLCM: Inverse variance,"H1 | Wavelet-LHL
+GLCM: Inverse variance",Habitat H1,Wavelet-LHL,GLCM,InverseVariance,wavelet_LHL_glcm_InverseVariance_h1,already standardized bilateral absolute-difference feature
+F17,wavelet_LLL_glszm_LargeAreaHighGrayLevelEmphasis_abs_diff,T | Wavelet-LLL | GLSZM: Large-area high gray-level emphasis,"T | Wavelet-LLL
+GLSZM: Large-area high gray-level emphasis",Traditional,Wavelet-LLL,GLSZM,LargeAreaHighGrayLevelEmphasis,wavelet_LLL_glszm_LargeAreaHighGrayLevelEmphasis,already standardized bilateral absolute-difference feature
+F18,exponential_glszm_SizeZoneNonUniformity_abs_diff,T | Exponential | GLSZM: Size-zone nonuniformity,"T | Exponential
+GLSZM: Size-zone nonuniformity",Traditional,Exponential,GLSZM,SizeZoneNonUniformity,exponential_glszm_SizeZoneNonUniformity,already standardized bilateral absolute-difference feature
+F19,squareroot_firstorder_RootMeanSquared_abs_diff,T | Square root | FO: RMS,"T | Square root
+FO: RMS",Traditional,Square root,FO,RootMeanSquared,squareroot_firstorder_RootMeanSquared,already standardized bilateral absolute-difference feature
+F20,exponential_glcm_Imc2_h2_abs_diff,H2 | Exponential | GLCM: IMC2,"H2 | Exponential
+GLCM: IMC2",Habitat H2,Exponential,GLCM,Imc2,exponential_glcm_Imc2_h2,already standardized bilateral absolute-difference feature
+F21,square_glcm_Correlation_abs_diff,T | Square | GLCM: Correlation,"T | Square
+GLCM: Correlation",Traditional,Square,GLCM,Correlation,square_glcm_Correlation,already standardized bilateral absolute-difference feature
+F22,wavelet_HLL_firstorder_Energy_abs_diff,T | Wavelet-HLL | FO: Energy,"T | Wavelet-HLL
+FO: Energy",Traditional,Wavelet-HLL,FO,Energy,wavelet_HLL_firstorder_Energy,already standardized bilateral absolute-difference feature
+F23,log_sigma_1_0_mm_3D_glcm_Correlation_abs_diff,T | LoG(σ=1 mm) | GLCM: Correlation,"T | LoG(σ=1 mm)
+GLCM: Correlation",Traditional,LoG(σ=1 mm),GLCM,Correlation,log_sigma_1_0_mm_3D_glcm_Correlation,already standardized bilateral absolute-difference feature
+F24,log_sigma_3_0_mm_3D_firstorder_10Percentile_h2_abs_diff,H2 | LoG(σ=3 mm) | FO: P10,"H2 | LoG(σ=3 mm)
+FO: P10",Habitat H2,LoG(σ=3 mm),FO,10Percentile,log_sigma_3_0_mm_3D_firstorder_10Percentile_h2,already standardized bilateral absolute-difference feature
+F25,wavelet_HHL_glrlm_RunLengthNonUniformityNormalized_h2_abs_diff,H2 | Wavelet-HHL | GLRLM: Run-length nonuniformity (norm.),"H2 | Wavelet-HHL
+GLRLM: Run-length nonuniformity (norm.)",Habitat H2,Wavelet-HHL,GLRLM,RunLengthNonUniformityNormalized,wavelet_HHL_glrlm_RunLengthNonUniformityNormalized_h2,already standardized bilateral absolute-difference feature
+F26,wavelet_HLL_gldm_DependenceNonUniformityNormalized_h3_abs_diff,H3 | Wavelet-HLL | GLDM: Dependence nonuniformity (norm.),"H3 | Wavelet-HLL
+GLDM: Dependence nonuniformity (norm.)",Habitat H3,Wavelet-HLL,GLDM,DependenceNonUniformityNormalized,wavelet_HLL_gldm_DependenceNonUniformityNormalized_h3,already standardized bilateral absolute-difference feature
+F27,log_sigma_3_0_mm_3D_glszm_ZoneVariance_abs_diff,T | LoG(σ=3 mm) | GLSZM: Zone variance,"T | LoG(σ=3 mm)
+GLSZM: Zone variance",Traditional,LoG(σ=3 mm),GLSZM,ZoneVariance,log_sigma_3_0_mm_3D_glszm_ZoneVariance,already standardized bilateral absolute-difference feature
+F28,log_sigma_3_0_mm_3D_firstorder_Maximum_h2_abs_diff,H2 | LoG(σ=3 mm) | FO: Maximum,"H2 | LoG(σ=3 mm)
+FO: Maximum",Habitat H2,LoG(σ=3 mm),FO,Maximum,log_sigma_3_0_mm_3D_firstorder_Maximum_h2,already standardized bilateral absolute-difference feature
+F29,original_shape_LeastAxisLength_abs_diff,T | Shape: Least axis length,"T
+Shape: Least axis length",Traditional,Original,Shape,LeastAxisLength,original_shape_LeastAxisLength,already standardized bilateral absolute-difference feature
+F30,wavelet_LHL_gldm_DependenceNonUniformityNormalized_abs_diff,T | Wavelet-LHL | GLDM: Dependence nonuniformity (norm.),"T | Wavelet-LHL
+GLDM: Dependence nonuniformity (norm.)",Traditional,Wavelet-LHL,GLDM,DependenceNonUniformityNormalized,wavelet_LHL_gldm_DependenceNonUniformityNormalized,already standardized bilateral absolute-difference feature
+F31,log_sigma_3_0_mm_3D_glcm_Imc1_h1_abs_diff,H1 | LoG(σ=3 mm) | GLCM: IMC1,"H1 | LoG(σ=3 mm)
+GLCM: IMC1",Habitat H1,LoG(σ=3 mm),GLCM,Imc1,log_sigma_3_0_mm_3D_glcm_Imc1_h1,already standardized bilateral absolute-difference feature
+F32,wavelet_LHL_glszm_GrayLevelNonUniformity_h3_abs_diff,H3 | Wavelet-LHL | GLSZM: Gray-level nonuniformity,"H3 | Wavelet-LHL
+GLSZM: Gray-level nonuniformity",Habitat H3,Wavelet-LHL,GLSZM,GrayLevelNonUniformity,wavelet_LHL_glszm_GrayLevelNonUniformity_h3,already standardized bilateral absolute-difference feature
+F33,wavelet_HLH_glszm_LargeAreaEmphasis_h3_abs_diff,H3 | Wavelet-HLH | GLSZM: Large-area emphasis,"H3 | Wavelet-HLH
+GLSZM: Large-area emphasis",Habitat H3,Wavelet-HLH,GLSZM,LargeAreaEmphasis,wavelet_HLH_glszm_LargeAreaEmphasis_h3,already standardized bilateral absolute-difference feature
+F34,wavelet_HHH_ngtdm_Contrast_h1_abs_diff,H1 | Wavelet-HHH | NGTDM: Contrast,"H1 | Wavelet-HHH
+NGTDM: Contrast",Habitat H1,Wavelet-HHH,NGTDM,Contrast,wavelet_HHH_ngtdm_Contrast_h1,already standardized bilateral absolute-difference feature
+F35,square_firstorder_Skewness_abs_diff,T | Square | FO: Skewness,"T | Square
+FO: Skewness",Traditional,Square,FO,Skewness,square_firstorder_Skewness,already standardized bilateral absolute-difference feature
+F36,logarithm_firstorder_Median_h2_abs_diff,H2 | Logarithm | FO: Median,"H2 | Logarithm
+FO: Median",Habitat H2,Logarithm,FO,Median,logarithm_firstorder_Median_h2,already standardized bilateral absolute-difference feature
+F37,square_glszm_SmallAreaEmphasis_abs_diff,T | Square | GLSZM: Small-area emphasis,"T | Square
+GLSZM: Small-area emphasis",Traditional,Square,GLSZM,SmallAreaEmphasis,square_glszm_SmallAreaEmphasis,already standardized bilateral absolute-difference feature
+F38,log_sigma_3_0_mm_3D_glcm_InverseVariance_h2_abs_diff,H2 | LoG(σ=3 mm) | GLCM: Inverse variance,"H2 | LoG(σ=3 mm)
+GLCM: Inverse variance",Habitat H2,LoG(σ=3 mm),GLCM,InverseVariance,log_sigma_3_0_mm_3D_glcm_InverseVariance_h2,already standardized bilateral absolute-difference feature

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PA-MSP 原醛多模态影像分型预测系统</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 3-6 5-6 9a6 6 0 0 0 12 0c0-4-3-6-6-9z"/><path d="M9 13h6M12 10v6"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">PA-MSP</div>
+          <div class="brand-sub">原醛多模态影像分型预测系统</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-view="predict">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          新建预测
+        </button>
+        <button class="nav-btn" data-view="history">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          病例与报告
+          <span class="nav-count" id="navTotalCount">0</span>
+        </button>
+      </nav>
+
+      <div class="worker-pill" id="workerPill" title="计算节点连接状态">
+        <span class="status-dot offline" id="workerDot"></span>
+        <span id="workerStatusText">检测计算节点中...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 视图 1：新建病例预测 -->
+    <section id="view-predict" class="view active">
+      <div class="hero">
+        <div class="hero-info">
+          <span class="hero-eyebrow">Primary Aldosteronism · Multimodal Subtyping</span>
+          <h1>上传病例数据，直接运行 PA-MSP 分型预测</h1>
+          <p>
+            提供动脉期 CT、左右侧肾上腺 ROI 和 4 项临床指标。系统会输出 UPA 分数、单侧/双侧分型判定（固定阈值 <code>0.3728</code>），以及 SHAP、Grad-CAM、IG 可视化。
+          </p>
+          <div class="modality-chips">
+            <span class="chip chip-teal"><b>20%</b> 临床 KNN</span>
+            <span class="chip chip-blue"><b>40%</b> 全腺与生境影像组学 ExtraTrees</span>
+            <span class="chip chip-violet"><b>40%</b> A510 五折 3D 深度学习</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-glass" href="/api/templates/clinical.csv" download="clinical_template.csv">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            下载 clinical.csv 模板
+          </a>
+        </div>
+      </div>
+
+      <form id="predictForm" class="card form-card" novalidate>
+        <!-- 步骤 1 -->
+        <div class="section-head">
+          <div class="step-title">
+            <span class="step-num">1</span>
+            <div>
+              <h2>病例基础信息</h2>
+              <p class="muted">编号只能包含字母、数字、点、下划线或连字符（与 <code>predict_case.py</code> 规则一致）</p>
+            </div>
+          </div>
+          <span class="pill-local">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            本机构自托管
+          </span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="caseCodeInput">病例研究编号 <span class="req">*</span></label>
+            <input id="caseCodeInput" type="text" required placeholder="例如：PA_CASE_001" />
+          </div>
+          <div class="field">
+            <label for="caseNoteInput">备注（可选）</label>
+            <input id="caseNoteInput" type="text" placeholder="例如：动脉期 1 mm 薄层，已脱敏" />
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 步骤 2 -->
+        <div class="section-head">
+          <div class="step-title">
+            <span class="step-num">2</span>
+            <div>
+              <h2>影像与双侧肾上腺勾画</h2>
+              <p class="muted">同网格 3D NIfTI（<code>.nii.gz</code> / <code>.nii</code>）。请上传左右侧各自的 0/1 整腺掩膜，与 CT 位于同一空间网格</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-grid">
+          <div class="dropzone" data-slot="ct">
+            <input type="file" id="file-ct" accept=".nii,.nii.gz" hidden />
+            <div class="dz-icon dz-icon-ct">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
+            </div>
+            <div class="dz-title">动脉期 CT <span class="req">*</span></div>
+            <div class="dz-hint">拖拽或点击选择 <code>ct.nii.gz</code></div>
+            <div class="dz-file" id="label-ct">尚未选择文件</div>
+            <div class="dz-bar"><div class="dz-bar-fill" id="bar-ct"></div></div>
+          </div>
+
+          <div class="dropzone" data-slot="left_roi">
+            <input type="file" id="file-left_roi" accept=".nii,.nii.gz" hidden />
+            <div class="dz-icon dz-icon-left">
+              <span class="dz-letter">L</span>
+            </div>
+            <div class="dz-title">左侧肾上腺 ROI <span class="req">*</span></div>
+            <div class="dz-hint">拖拽或点击选择 <code>left_roi.nii.gz</code></div>
+            <div class="dz-file" id="label-left_roi">尚未选择文件</div>
+            <div class="dz-bar"><div class="dz-bar-fill" id="bar-left_roi"></div></div>
+          </div>
+
+          <div class="dropzone" data-slot="right_roi">
+            <input type="file" id="file-right_roi" accept=".nii,.nii.gz" hidden />
+            <div class="dz-icon dz-icon-right">
+              <span class="dz-letter">R</span>
+            </div>
+            <div class="dz-title">右侧肾上腺 ROI <span class="req">*</span></div>
+            <div class="dz-hint">拖拽或点击选择 <code>right_roi.nii.gz</code></div>
+            <div class="dz-file" id="label-right_roi">尚未选择文件</div>
+            <div class="dz-bar"><div class="dz-bar-fill" id="bar-right_roi"></div></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 步骤 3 -->
+        <div class="section-head">
+          <div class="step-title">
+            <span class="step-num">3</span>
+            <div>
+              <h2>临床指标</h2>
+              <p class="muted">上传 <code>clinical.csv</code> / <code>clinical.xlsx</code>，或直接在页面填写 4 项数值</p>
+            </div>
+          </div>
+          <div class="segmented" id="clinicalModeSwitch">
+            <button type="button" class="seg-btn active" data-mode="csv">上传文件</button>
+            <button type="button" class="seg-btn" data-mode="form">在线填写</button>
+          </div>
+        </div>
+
+        <div id="clinicalCsvPane">
+          <div class="dropzone dropzone-wide" data-slot="clinical">
+            <input type="file" id="file-clinical" accept=".csv,.xlsx" hidden />
+            <div class="dz-wide-inner">
+              <div class="dz-icon dz-icon-clinical">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+              </div>
+              <div class="dz-wide-text">
+                <div class="dz-title">临床数据文件 <span class="req">*</span></div>
+                <div class="dz-hint">需包含 <code>uric_acid</code>、<code>albumin_globulin_ratio</code>、<code>potassium</code>、<code>phosphorus</code> 四列及一行数值</div>
+              </div>
+              <div class="dz-file" id="label-clinical">尚未选择文件</div>
+            </div>
+            <div class="dz-bar"><div class="dz-bar-fill" id="bar-clinical"></div></div>
+          </div>
+          <div id="csvPreviewBox" class="csv-preview hidden"></div>
+        </div>
+
+        <div id="clinicalFormPane" class="hidden">
+          <div class="grid-4">
+            <div class="field">
+              <label for="inp-uric_acid">尿酸</label>
+              <div class="input-unit">
+                <input id="inp-uric_acid" type="number" step="any" placeholder="412.5" />
+                <span>µmol/L</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inp-albumin_globulin_ratio">白蛋白/球蛋白比</label>
+              <div class="input-unit">
+                <input id="inp-albumin_globulin_ratio" type="number" step="any" placeholder="1.45" />
+                <span>比值</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inp-potassium">血钾</label>
+              <div class="input-unit">
+                <input id="inp-potassium" type="number" step="any" placeholder="3.05" />
+                <span>mmol/L</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inp-phosphorus">血磷</label>
+              <div class="input-unit">
+                <input id="inp-phosphorus" type="number" step="any" placeholder="1.02" />
+                <span>mmol/L</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-bar">
+          <div class="disclaimer-mini">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            仅用于科研与模型验证，结果不作为临床诊断依据
+          </div>
+          <div class="submit-actions">
+            <button type="button" class="btn btn-ghost" id="btnResetForm">清空</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="btnStartPredict">上传并开始预测</button>
+          </div>
+        </div>
+        <div id="formError" class="alert alert-error hidden"></div>
+      </form>
+    </section>
+
+    <!-- 视图 2：历史病例 -->
+    <section id="view-history" class="view">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon si-navy"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>
+          <div><div class="stat-label">累计病例</div><div class="stat-value" id="statTotal">0</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-amber"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="stat-label">排队 / 推理中</div><div class="stat-value accent-amber" id="statActive">0</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+          <div><div class="stat-label">已完成</div><div class="stat-value accent-teal" id="statDone">0</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-rose"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div><div class="stat-label">执行异常</div><div class="stat-value accent-rose" id="statFail">0</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>病例记录</h2>
+            <p class="muted">点击"查看报告"可查看得分、可视化结果并下载文件</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnGoPredict">+ 新建预测</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>病例编号</th>
+                <th>临床指标（尿酸 / A:G / 血钾 / 血磷）</th>
+                <th>状态</th>
+                <th>UPA 分数与分型</th>
+                <th>提交时间</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="historyTbody">
+              <tr><td colspan="6" class="empty-cell">暂无病例记录</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 3：报告详情 -->
+    <section id="view-detail" class="view">
+      <div class="detail-topbar">
+        <button type="button" class="btn btn-ghost" id="btnBackHistory">← 返回病例列表</button>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-outline" id="btnRerunCase">重新运行预测</button>
+          <button type="button" class="btn btn-danger-ghost" id="btnDeleteCase">删除病例</button>
+        </div>
+      </div>
+      <div id="detailContent"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    PA-MSP · 原发性醛固酮增多症多模态分型模型 · 本地科研工作台
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
